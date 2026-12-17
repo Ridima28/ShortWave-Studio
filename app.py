@@ -1,4 +1,3 @@
-"""AI Short-Video Generator: script -> (optional edit) -> Ready -> visuals + voiceover -> MP4."""
 import shutil
 import uuid
 from pathlib import Path
@@ -48,7 +47,7 @@ h1.title("🎬 AI Short-Video Studio")
 h2.button("🆕 New video", on_click=new_video, use_container_width=True)
 st.caption("Topic → Gemini script → you review/edit → Pollinations visuals + edge-tts voiceover → MoviePy MP4")
 
-# ---------------- controls ----------------
+#  controls 
 c1, c2, c3 = st.columns([3, 1, 1.5])
 topic = c1.text_input("Video topic / prompt", key="topic", placeholder="e.g. Why the James Webb telescope sees in infrared")
 num_scenes = c2.selectbox("Scenes", [3, 4, 5], index=1)
@@ -58,7 +57,7 @@ voice = VOICES[voice_label]
 progress_ph = st.empty()
 render_progress(progress_ph, st.session_state.step, waiting=st.session_state.waiting)
 
-# ---------------- Step 1: generate script ----------------
+#  Step 1: generate script 
 if st.button("1️⃣ Generate Script", type="primary", disabled=not topic.strip()):
     st.session_state.update(scenes=None, video=None, images={}, audio={}, waiting=False)
     st.session_state.run_id = uuid.uuid4().hex[:8]
@@ -73,7 +72,7 @@ if st.button("1️⃣ Generate Script", type="primary", disabled=not topic.strip
         render_progress(progress_ph, 0, failed=True)
         st.error(str(e))
 
-# ---------------- Script editor ----------------
+#  Script editor 
 if st.session_state.scenes:
     rid = st.session_state.run_id
     st.subheader("Script (edit if you want, otherwise just click Ready)")
@@ -87,7 +86,7 @@ if st.session_state.scenes:
             if n in st.session_state.images:
                 st.image(st.session_state.images[n][1], caption=f"Scene {n} preview", width=360)
 
-    # ---------------- Step 2+3: Ready -> voiceover, visuals, render ----------------
+    #  Step 2+3: Ready voiceover, visuals, render 
     if st.button("✅ Ready: generate voiceover & video", type="primary"):
         scenes = st.session_state.scenes
         if any(not s["narration"].strip() or not s["visual_prompt"].strip() for s in scenes):
@@ -139,7 +138,7 @@ if st.session_state.scenes:
                 render_progress(progress_ph, stage, failed=True)
                 st.error(str(e))
 
-# ---------------- Player + download ----------------
+#  Player + download 
 if st.session_state.video and Path(st.session_state.video).exists():
     st.subheader("Your video")
     data = Path(st.session_state.video).read_bytes()
@@ -151,7 +150,7 @@ if st.session_state.video and Path(st.session_state.video).exists():
         shutil.copy(st.session_state.video, dest)
         st.success(f"Saved as {dest.name}")
 
-# ---------------- Sample gallery ----------------
+#  Sample gallery 
 st.divider()
 st.subheader("🎞️ Sample Gallery")
 samples = sorted(SAMPLES_DIR.glob("*.mp4"))[:3]

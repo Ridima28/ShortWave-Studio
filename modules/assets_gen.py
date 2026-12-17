@@ -1,4 +1,3 @@
-"""Module 2: Audio (edge-tts) and visual (Pollinations.ai) asset generation."""
 import asyncio
 import time
 import urllib.parse
@@ -15,7 +14,7 @@ class AssetError(Exception):
     pass
 
 
-# ---------- Audio ----------
+#  Audio 
 async def _tts(text: str, voice: str, path: str):
     await edge_tts.Communicate(text, voice).save(path)
 
@@ -36,7 +35,7 @@ def generate_audio(text: str, voice: str, run_id: str, scene_number: int) -> str
     raise AssetError(f"Voiceover failed for scene {scene_number}: {last_err}")
 
 
-# ---------- Visuals (Pollinations.ai, free, zero-key) ----------
+#  Visuals  
 _last_call = 0.0  # time the previous Pollinations request finished
 
 
