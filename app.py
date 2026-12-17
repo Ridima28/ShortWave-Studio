@@ -162,4 +162,4 @@ if not samples:
 else:
     for col, f in zip(st.columns(3), samples):
         col.video(str(f))
-        col.caption(f.stem.replace("_", " ").title())
+        col.caption(f.stem.replace("_", " ").title()) 
