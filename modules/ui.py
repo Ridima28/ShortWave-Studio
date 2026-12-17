@@ -123,6 +123,7 @@ HEADER = _flat(f"""
 <div><div class="sw-name">Short<b>Wave</b> Studio</div><div class="sw-sub">AI Text-to-Video Generator</div></div></div>
 <div class="sw-nav"><a href="#studio">✦ <span>Studio</span></a><a href="#gallery">▦ <span>Sample Gallery</span></a></div></div>
 <div id="studio"></div>
+<div class="sw-hero">
 <h1>Turn any idea into a narrated <span class="sw-hl">short video</span></h1>
 <p>Describe your topic, pick a narrator, and the studio writes the script, generates scene visuals and voiceover, then renders a downloadable MP4.</p></div>
 """)
