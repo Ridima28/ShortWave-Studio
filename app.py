@@ -1,3 +1,4 @@
+"""AI Short-Video Generator: script -> (optional edit) -> Ready -> visuals + voiceover -> MP4."""
 import shutil
 import uuid
 from pathlib import Path
@@ -86,7 +87,7 @@ if st.session_state.scenes:
             if n in st.session_state.images:
                 st.image(st.session_state.images[n][1], caption=f"Scene {n} preview", width=360)
 
-    #  Step 2+3: Ready voiceover, visuals, render 
+    #  Step 2+3: Ready, voiceover, visuals, render 
     if st.button("✅ Ready: generate voiceover & video", type="primary"):
         scenes = st.session_state.scenes
         if any(not s["narration"].strip() or not s["visual_prompt"].strip() for s in scenes):
