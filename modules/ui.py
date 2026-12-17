@@ -1,4 +1,3 @@
-"""UI layer: dark 'ShortWave Studio' styling, header/hero HTML, and the Sample Gallery."""
 import html
 import json
 import shutil
@@ -114,12 +113,9 @@ textarea{background:var(--field)!important;border-radius:12px!important}
 </style>
 """
 
-LOGO = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2" '
-        'stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/>'
-        '<path d="m3 9 2.5-5 4 1.5L7 10.5M10.5 5.5l4 1.5-2.5 4.5M15 7l4 1.5L16.5 11.5"/></svg>')
 
 HEADER = _flat(f"""
-<div class="sw-head"><div class="sw-brand"><div class="sw-logo">{LOGO}</div>
+<div class="sw-head"><div class="sw-brand">
 <div><div class="sw-name">Short<b>Wave</b> Studio</div><div class="sw-sub">AI Text-to-Video Generator</div></div></div>
 <div class="sw-nav"><a href="#studio">✦ <span>Studio</span></a><a href="#gallery">▦ <span>Sample Gallery</span></a></div></div>
 <div id="studio"></div>

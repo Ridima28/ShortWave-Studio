@@ -1,4 +1,3 @@
-"""ShortWave Studio: topic -> script -> (optional edit) -> Ready -> visuals + voiceover -> MP4."""
 import uuid
 from pathlib import Path
 
