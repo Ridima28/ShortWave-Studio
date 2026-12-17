@@ -8,7 +8,7 @@ from google.genai import types
 
 load_dotenv()
 
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.5-flash-lite"
 
 SCENE_SCHEMA = {
     "type": "ARRAY",
