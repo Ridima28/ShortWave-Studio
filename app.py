@@ -178,10 +178,12 @@ if st.session_state.video and Path(st.session_state.video).exists():
         if st.session_state.saved_msg:
             st.success(st.session_state.saved_msg)
 
-# ---------------- sample gallery ----------------
-st.markdown(GALLERY_HEADING, unsafe_allow_html=True)
-_gallery = gallery_html(load_samples())
-if hasattr(st, "iframe"):          # newer Streamlit
-    st.iframe(_gallery, height=440)
-else:                              # older Streamlit
-    components.html(_gallery, height=440)
+# ---------------- sample gallery (hidden until at least one video is saved) ----------------
+_samples = load_samples()
+if _samples:
+    st.markdown(GALLERY_HEADING, unsafe_allow_html=True)
+    _gallery = gallery_html(_samples)
+    if hasattr(st, "iframe"):          # newer Streamlit
+        st.iframe(_gallery, height=440)
+    else:                              # older Streamlit
+        components.html(_gallery, height=440)

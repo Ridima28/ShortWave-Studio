@@ -123,7 +123,6 @@ HEADER = _flat(f"""
 <div><div class="sw-name">Short<b>Wave</b> Studio</div><div class="sw-sub">AI Text-to-Video Generator</div></div></div>
 <div class="sw-nav"><a href="#studio">✦ <span>Studio</span></a><a href="#gallery">▦ <span>Sample Gallery</span></a></div></div>
 <div id="studio"></div>
-<div class="sw-hero"><div class="sw-pill">✦ Prompt → Storyboard → Voiceover → MP4</div>
 <h1>Turn any idea into a narrated <span class="sw-hl">short video</span></h1>
 <p>Describe your topic, pick a narrator, and the studio writes the script, generates scene visuals and voiceover, then renders a downloadable MP4.</p></div>
 """)
@@ -221,9 +220,7 @@ def gallery_html(samples: dict) -> str:
     for slot in SLOTS:
         m = samples.get(slot)
         if not m:
-            cards.append(_flat(f"""<div class="card"><div class="thumb empty">Sample #{slot}<br>Generate a video, then use “Save to Sample Gallery”.</div>
-            <div class="body"><div class="title">Your sample video #{slot}</div><div class="topic">Topic: not added yet</div></div></div>"""))
-            continue
+            continue  # no placeholder for empty slots
         e = html.escape
         mins, secs = divmod(int(m["duration"]), 60)
         src = f"/app/static/samples/sample_{slot}.mp4?v={m.get('v', 0)}"
