@@ -1,0 +1,12 @@
+[server]
+enableStaticServing = true      # serves ./static (sample videos) at /app/static/
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#F5A524"
+backgroundColor = "#0a0a0d"
+secondaryBackgroundColor = "#141418"
+textColor = "#f4f4f5"

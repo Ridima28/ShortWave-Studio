@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parent.parent
 AUDIO_DIR = ROOT / "assets" / "audio"
 VISUAL_DIR = ROOT / "assets" / "visuals"
 OUTPUT_DIR = ROOT / "outputs"
-SAMPLES_DIR = ROOT / "samples"
+SAMPLES_DIR = ROOT / "static" / "samples"   # served by Streamlit at /app/static/samples
 
 for d in (AUDIO_DIR, VISUAL_DIR, OUTPUT_DIR, SAMPLES_DIR):
     d.mkdir(parents=True, exist_ok=True)
@@ -17,11 +17,12 @@ MAX_RETRIES = 3
 IMAGE_COOLDOWN = 46           # seconds Pollinations needs between image requests
 
 VOICES = {
-    "Aria (US, Female)": "en-US-AriaNeural",
-    "Guy (US, Male)": "en-US-GuyNeural",
-    "Jenny (US, Female)": "en-US-JennyNeural",
-    "Ryan (UK, Male)": "en-GB-RyanNeural",
-    "Sonia (UK, Female)": "en-GB-SoniaNeural",
-    "Neerja (India, Female)": "en-IN-NeerjaNeural",
-    "Prabhat (India, Male)": "en-IN-PrabhatNeural",
+    "Andrew · Warm Narrator": "en-US-AndrewNeural",
+    "Aria · Bright Documentary": "en-US-AriaNeural",
+    "Jenny · Calm Explainer": "en-US-JennyNeural",
+    "Guy · Deep Storyteller": "en-US-GuyNeural",
+    "Ryan · British Trailer": "en-GB-RyanNeural",
+    "Sonia · British Classic": "en-GB-SoniaNeural",
+    "Neerja · Indian English": "en-IN-NeerjaNeural",
+    "Prabhat · Indian English": "en-IN-PrabhatNeural",
 }
