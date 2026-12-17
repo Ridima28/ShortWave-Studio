@@ -1,0 +1,13 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+assets/audio/*
+assets/visuals/*
+outputs/*
+!assets/audio/.gitkeep
+!assets/visuals/.gitkeep
+!outputs/.gitkeep
+.env.example
+# samples/ is NOT ignored: commit your 3 showcase MP4s
