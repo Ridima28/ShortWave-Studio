@@ -14,7 +14,6 @@ VIDEO_W, VIDEO_H = 1280, 720
 FPS = 24
 REQUEST_TIMEOUT = 60          # seconds per HTTP request
 MAX_RETRIES = 3
-IMAGE_COOLDOWN = 46           # seconds Pollinations needs between image requests
 
 VOICES = {
     "Andrew · Warm Narrator": "en-US-AndrewNeural",

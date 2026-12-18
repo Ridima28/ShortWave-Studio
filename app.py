@@ -1,3 +1,4 @@
+"""ShortWave Studio: topic -> script -> (optional edit) -> Ready -> visuals + voiceover -> MP4."""
 import uuid
 from pathlib import Path
 
@@ -17,7 +18,7 @@ st.markdown(CSS, unsafe_allow_html=True)
 STEPS = ["Generating Script", "Generating Visuals & Voiceover", "Rendering MP4"]
 
 defaults = {"scenes": None, "run_id": None, "video": None, "step": -1, "waiting": False,
-            "images": {}, "audio": {}, "topic": "", "try_pill": None, "saved_msg": None}
+            "visuals": {}, "audio": {}, "topic": "", "try_pill": None, "saved_msg": None}
 for k, v in defaults.items():
     st.session_state.setdefault(k, v)
 
@@ -25,7 +26,7 @@ for k, v in defaults.items():
 # ---------------- callbacks ----------------
 def new_video():
     st.session_state.update(scenes=None, run_id=None, video=None, step=-1, waiting=False,
-                            images={}, audio={}, topic="", try_pill=None, saved_msg=None)
+                            visuals={}, audio={}, topic="", try_pill=None, saved_msg=None)
 
 
 def pick_try_topic():
@@ -72,7 +73,7 @@ if st.session_state.step != -1:
 
 # ---------------- step 1: script ----------------
 if generate_clicked:
-    st.session_state.update(scenes=None, video=None, images={}, audio={}, waiting=False, saved_msg=None)
+    st.session_state.update(scenes=None, video=None, visuals={}, audio={}, waiting=False, saved_msg=None)
     st.session_state.run_id = uuid.uuid4().hex[:8]
     try:
         show_progress(progress_ph, 0)
@@ -96,9 +97,9 @@ if st.session_state.scenes:
             st.markdown(f'<span class="sw-badge">{n}</span><b>Scene {n}</b>', unsafe_allow_html=True)
             t1, t2 = st.columns(2)
             s["narration"] = t1.text_area("Narration (voiceover)", s["narration"], key=f"narr_{rid}_{n}", height=110)
-            s["visual_prompt"] = t2.text_area("Visual prompt (image)", s["visual_prompt"], key=f"vp_{rid}_{n}", height=110)
-            if n in st.session_state.images:
-                st.image(st.session_state.images[n][1], caption=f"Scene {n} preview", width=360)
+            s["visual_prompt"] = t2.text_area("Visual prompt (video)", s["visual_prompt"], key=f"vp_{rid}_{n}", height=110)
+            if n in st.session_state.visuals:
+                st.video(st.session_state.visuals[n][1])
 
     with st.container(key="ready_row"):
         r1, r2 = st.columns([3, 1])
@@ -128,21 +129,18 @@ if st.session_state.scenes:
                     done += 1
 
                 assets = []
-                for s in scenes:  # visuals: Pollinations (46s gap) -> Cloudflare fallback; cached if prompt unchanged
+                for s in scenes:  # visuals via Magic Hour; cached if prompt unchanged
                     n = s["scene_number"]
-                    cached = st.session_state.images.get(n)
+                    cached = st.session_state.visuals.get(n)
                     if not cached or cached[0] != s["visual_prompt"]:
-                        bar.progress(done / total, text=f"Generating visual for scene {n}...")
-                        path = generate_visual(
-                            s["visual_prompt"], rid, n,
-                            on_wait=lambda sec, n=n, d=done: bar.progress(
-                                d / total, text=f"Waiting {sec}s before scene {n} image (Pollinations rate limit)..."),
-                            on_fallback=lambda err, n=n, d=done: bar.progress(
-                                d / total, text=f"Pollinations failed for scene {n}, using Cloudflare..."),
-                        )
-                        st.session_state.images[n] = (s["visual_prompt"], path)
+                        bar.progress(done / total, text=f"Generating visual for scene {n} (Magic Hour)...")
+                        path = generate_visual(s["visual_prompt"], rid, n)
+                        st.session_state.visuals[n] = (s["visual_prompt"], path)
                     done += 1
-                    assets.append({"image": st.session_state.images[n][1], "audio": st.session_state.audio[n][2]})
+                    assets.append({
+                        "video": st.session_state.visuals[n][1],
+                        "audio": st.session_state.audio[n][2],
+                    })
                 bar.progress(1.0, text="Visuals & voiceover ready.")
 
                 stage = 2

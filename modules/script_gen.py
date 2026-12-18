@@ -43,7 +43,11 @@ Create a storyboard for a narrated short video about: "{topic}".
 Rules:
 - Exactly {num_scenes} scenes, scene_number from 1 to {num_scenes}.
 - narration: engaging spoken text, about {words_per_scene} words (max {words_per_scene + 5}), plain sentences, no emojis, no stage directions. Total video must be 15-30 seconds.
-- visual_prompt: one vivid, concrete image description (subject, setting, lighting, style, cinematic, 16:9). No text or words inside the image.
+- visual_prompt: a detailed text-to-video prompt describing
+  the subject, environment, camera movement, subject movement,
+  lighting, atmosphere and cinematic style.
+  Describe an actual moving scene, not a static photograph.
+  Maintain visual continuity between adjacent scenes.
 - Scene 1 is a hook, the last scene a strong closer."""
 
     client = genai.Client(api_key=api_key)
